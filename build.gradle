@@ -3,8 +3,10 @@ plugins {
     id 'maven-publish'
 }
 
-group = 'dev.nightowl'
-version = '1.0.11'
+// JitPack passes -Pgroup / -Pversion and serves artifacts from the
+// coordinates it asks for, so let those win when present.
+group = findProperty('group') ?: 'dev.nightowl'
+version = findProperty('version') ?: '1.0.12'
 
 repositories {
     mavenCentral()
@@ -61,7 +63,8 @@ publishing {
     publications {
         mavenJava(MavenPublication) {
             from components.java
-            artifactId = 'mailjudge'
+            // Must match the repository name so JitPack can resolve it
+            artifactId = 'mailjudge-java'
         }
     }
     repositories {
